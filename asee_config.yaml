@@ -1,0 +1,60 @@
+# ASEE Configuration
+version: "1.0.0"
+
+# Data Configuration
+data:
+  sources:
+    - ccxt_binance
+    - ccxt_coinbase
+    - alpaca
+  default_timeframe: "1h"
+  lookback_window: 100
+  features:
+    - open
+    - high
+    - low
+    - close
+    - volume
+    - rsi_14
+    - macd
+    - bollinger_upper
+    - bollinger_lower
+
+# Model Configuration
+models:
+  lstm_predictor:
+    layers: [64, 32, 16]
+    dropout: 0.2
+    learning_rate: 0.001
+    batch_size: 32
+    epochs: 50
+  
+  strategy_generator:
+    action_space: ["BUY", "SELL", "HOLD"]
+    state_dimension: 10
+    memory_size: 10000
+
+# Backtesting Configuration
+backtesting:
+  initial_capital: 10000.0
+  commission_rate: 0.001
+  slippage_model: "proportional"
+  risk_metrics:
+    - sharpe_ratio
+    - max_drawdown
+    - win_rate
+    - profit_factor
+  min_trades: 10
+
+# Firebase Configuration
+firebase:
+  collection_strategies: "asee_strategies"
+  collection_performance: "asee_performance_metrics"
+  collection_evolutions: "asee_evolution_logs"
+
+# Logging Configuration
+logging:
+  level: "INFO"
+  file_path: "./logs/asee_system.log"
+  max_file_size_mb: 100
+  backup_count: 5
